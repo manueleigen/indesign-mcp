@@ -38,7 +38,7 @@ Claude / MCP Client
   MCP Server (Node.js)
        │  POST /execute
        ▼
-  Bridge HTTP Server (port 3000)
+  Bridge HTTP Server (port 3002)
        │  WebSocket
        ▼
   UXP Plugin (inside InDesign)
@@ -76,7 +76,7 @@ plugin/
 ```bash
 # Kill any existing bridge processes
 lsof -ti:3001 | xargs kill 2>/dev/null
-lsof -ti:3000 | xargs kill 2>/dev/null
+lsof -ti:3002 | xargs kill 2>/dev/null
 
 # Start the bridge
 cd bridge && node server.js
@@ -190,7 +190,7 @@ src/
 └── utils/stringUtils.js
 
 bridge/
-└── server.js                   # HTTP (port 3000) + WebSocket (port 3001) bridge
+└── server.js                   # HTTP (port 3002) + WebSocket (port 3001) bridge
 
 plugin/
 ├── index.js                    # UXP plugin — runs code inside InDesign

@@ -11,7 +11,7 @@
  * - ExportFormat enum: require('indesign').ExportFormat.pdfType (not PDF_TYPE)
  */
 
-const BASE = 'http://127.0.0.1:3000';
+const BASE = 'http://127.0.0.1:3002';
 
 async function uxp(code) {
   const r = await fetch(`${BASE}/execute`, {

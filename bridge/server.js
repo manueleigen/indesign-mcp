@@ -3,7 +3,8 @@ const express = require('express');
 const { v4: uuidv4 } = require('uuid');
 
 const WS_PORT = 3001;
-const HTTP_PORT = 3000;
+// 3000 is left free for local web apps (Next.js dev servers); override with BRIDGE_HTTP_PORT.
+const HTTP_PORT = Number(process.env.BRIDGE_HTTP_PORT) || 3002;
 const TIMEOUT_MS = 30000;
 
 // L1: Optional auth token — set BRIDGE_TOKEN env var to require Bearer auth on /execute.

@@ -4,7 +4,7 @@
  * Requires InDesign open with a document and Bridge panel connected
  */
 
-const BASE = 'http://127.0.0.1:3000';
+const BASE = 'http://127.0.0.1:3002';
 const HEADERS = { 'Content-Type': 'application/json' };
 if (process.env.BRIDGE_TOKEN) HEADERS.Authorization = `Bearer ${process.env.BRIDGE_TOKEN}`;
 

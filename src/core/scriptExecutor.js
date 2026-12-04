@@ -1,7 +1,7 @@
 /**
  * Core script execution functionality
  */
-const BRIDGE_URL = 'http://127.0.0.1:3000';
+const BRIDGE_URL = `http://127.0.0.1:${Number(process.env.BRIDGE_HTTP_PORT) || 3002}`;
 
 // L1: read auth token from env — must match BRIDGE_TOKEN set when starting bridge/server.js
 const BRIDGE_TOKEN = process.env.BRIDGE_TOKEN || null;

@@ -14,7 +14,7 @@ if [ -z "$(git status --porcelain -- src bridge tests 2>/dev/null)" ]; then
 fi
 
 already_blocked=$(printf '%s' "$input" | jq -r '.stop_hook_active // false' 2>/dev/null)
-BRIDGE=${UXP_BRIDGE_URL:-http://127.0.0.1:3000}
+BRIDGE=${UXP_BRIDGE_URL:-http://127.0.0.1:${BRIDGE_HTTP_PORT:-3002}}
 auth=()
 [ -n "$BRIDGE_TOKEN" ] && auth=(-H "Authorization: Bearer $BRIDGE_TOKEN")
 
@@ -28,7 +28,7 @@ untested() {
 }
 
 connected=$(curl -sf -m 2 "$BRIDGE/status" | jq -r '.connected // false' 2>/dev/null)
-[ "$connected" = "true" ] || untested "the bridge on :3000 is offline or the
+[ "$connected" = "true" ] || untested "the bridge on $BRIDGE is offline or the
 InDesign panel is not connected (cd bridge && node server.js, open the Bridge panel)."
 
 doc_name=$(curl -sf -m 5 "${auth[@]}" -H 'Content-Type: application/json' \
