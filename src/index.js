@@ -20,7 +20,7 @@ function isBridgeRunning() {
 
 function startBridge() {
     const bridgePath = join(__dirname, '../bridge/server.js');
-    const child = spawn('node', [bridgePath], {
+    const child = spawn(process.execPath, [bridgePath], {
         detached: true,
         stdio: 'ignore',
     });
