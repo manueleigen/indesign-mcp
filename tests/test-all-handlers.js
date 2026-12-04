@@ -1,6 +1,6 @@
 /**
  * Comprehensive handler tests
- * Requires bridge running: cd bridge && node server.js
+ * Requires bridge running: cd indesign-bridge/server && node server.js
  * Requires InDesign open with a document and Bridge panel connected
  */
 
@@ -62,7 +62,7 @@ async function run() {
     }
     console.log('Bridge connected ✓');
   } catch(e) {
-    console.error('Bridge not running. Start: cd bridge && node server.js');
+    console.error('Bridge not running. Start: cd indesign-bridge/server && node server.js');
     process.exit(1);
   }
 

@@ -8,7 +8,7 @@ Fixed the InDesign UXP bridge server not auto-starting when Claude loads the MCP
 
 The `indesign-uxp-server` MCP has two components:
 1. **MCP server** (`src/index.js`) — started automatically by Claude via MCP config
-2. **Bridge server** (`bridge/server.js`) — a WebSocket/HTTP relay that must be running separately for the UXP plugin to connect
+2. **Bridge server** (`indesign-bridge/server/server.js`) — a WebSocket/HTTP relay that must be running separately for the UXP plugin to connect
 
 The bridge server was not starting automatically, causing the InDesign Bridge Panel to show "Disconnected — retrying in 3s" indefinitely.
 
@@ -16,7 +16,7 @@ The bridge server was not starting automatically, causing the InDesign Bridge Pa
 
 Modified `src/index.js` to auto-spawn the bridge server on startup:
 - Checks if port 3001 is already in use (bridge already running)
-- If not, spawns `bridge/server.js` as a detached background process
+- If not, spawns `indesign-bridge/server/server.js` as a detached background process
 - Waits 500ms for it to bind before starting the MCP server
 
 ## Files Modified

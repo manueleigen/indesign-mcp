@@ -63,10 +63,11 @@ The UXP plugin maintains a persistent WebSocket connection to the bridge. When a
 
 ### 1. Install the UXP Plugin
 
-Load the plugin via the UXP Developer Tool or InDesign's plugin manager:
+Double-click `indesign-bridge/plugin-package/com.ads.indesign-bridge_ID.ccx` to install it, or load the source folder via the UXP Developer Tool:
 
 ```
-plugin/
+indesign-bridge/plugin-source/
+├── index.html      # Panel UI
 ├── index.js        # Plugin entry point + WebSocket client
 └── manifest.json   # Plugin manifest
 ```
@@ -79,7 +80,7 @@ lsof -ti:3001 | xargs kill 2>/dev/null
 lsof -ti:3002 | xargs kill 2>/dev/null
 
 # Start the bridge
-cd bridge && node server.js
+cd indesign-bridge/server && node server.js
 ```
 
 ### 3. Connect the Plugin
@@ -189,12 +190,13 @@ src/
 ├── types/                      # MCP tool schema definitions
 └── utils/stringUtils.js
 
-bridge/
-└── server.js                   # HTTP (port 3002) + WebSocket (port 3001) bridge
-
-plugin/
-├── index.js                    # UXP plugin — runs code inside InDesign
-└── manifest.json
+indesign-bridge/
+├── server/server.js            # HTTP (port 3002) + WebSocket (port 3001) bridge
+├── plugin-source/              # UXP plugin source — runs code inside InDesign
+│   ├── index.html
+│   ├── index.js
+│   └── manifest.json
+└── plugin-package/             # Packaged plugin (.ccx) for installation
 
 tests/
 ├── test-uxp-handlers.js        # 4 core handler tests

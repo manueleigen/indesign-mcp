@@ -9,7 +9,7 @@ input=$(cat)
 cd "$(dirname "$0")/../.." || exit 0
 
 # Only gate when source, bridge, or tests have uncommitted changes.
-if [ -z "$(git status --porcelain -- src bridge tests 2>/dev/null)" ]; then
+if [ -z "$(git status --porcelain -- src indesign-bridge/server tests 2>/dev/null)" ]; then
   exit 0
 fi
 
@@ -21,7 +21,7 @@ auth=()
 untested() {
   # Block once so Claude reports the change as untested; never loop.
   [ "$already_blocked" = "true" ] && exit 0
-  echo "Code in src/bridge/tests changed but the handler tests did not run: $1" \
+  echo "Code in src, indesign-bridge/server or tests changed but the handler tests did not run: $1" \
     "Tell the user the change is untested and what they need to do to run" \
     "npm test." >&2
   exit 2
@@ -29,7 +29,7 @@ untested() {
 
 connected=$(curl -sf -m 2 "$BRIDGE/status" | jq -r '.connected // false' 2>/dev/null)
 [ "$connected" = "true" ] || untested "the bridge on $BRIDGE is offline or the
-InDesign panel is not connected (cd bridge && node server.js, open the Bridge panel)."
+InDesign panel is not connected (cd indesign-bridge/server && node server.js, open the Bridge panel)."
 
 doc_name=$(curl -sf -m 5 "${auth[@]}" -H 'Content-Type: application/json' \
   -d '{"code":"return app.documents.length ? app.activeDocument.name : \"\";"}' \

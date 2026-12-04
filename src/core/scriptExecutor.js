@@ -3,7 +3,7 @@
  */
 const BRIDGE_URL = `http://127.0.0.1:${Number(process.env.BRIDGE_HTTP_PORT) || 3002}`;
 
-// L1: read auth token from env — must match BRIDGE_TOKEN set when starting bridge/server.js
+// L1: read auth token from env — must match BRIDGE_TOKEN set when starting indesign-bridge/server/server.js
 const BRIDGE_TOKEN = process.env.BRIDGE_TOKEN || null;
 
 function bridgeHeaders() {
@@ -33,7 +33,7 @@ export class ScriptExecutor {
             // Fast-fail with a clear message when the bridge process isn't running (L5)
             if (err.name === 'TimeoutError' || err.name === 'TypeError' || err.code === 'ECONNREFUSED') {
                 throw new Error(
-                    'Bridge not reachable. Start it first: cd bridge && node server.js'
+                    'Bridge not reachable. Start it first: cd indesign-bridge/server && node server.js'
                 );
             }
             throw err;
